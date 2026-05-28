@@ -1,0 +1,152 @@
+[
+  {
+    "title": "Seoul Contemporary Art Fair",
+    "status": "publish",
+    "acf": {
+      "event_title": "Seoul Contemporary Art Fair",
+      "event_start_date": "20260701",
+      "event_end_date": "20260705",
+      "venue_name": "COEX Convention Center",
+      "event_lat": "37.5112",
+      "event_long": "127.0596",
+      "event_type": ["festival:Festival"],
+      "event_id": "FST-001",
+      "event_tags": ["minhwa:Minhwa", "oil-painting:Oil Painting", "embroidery:Embroidery"]
+    }
+  },
+  {
+    "title": "Busan International Film Festival Art Section",
+    "status": "publish",
+    "acf": {
+      "event_title": "Busan International Film Festival Art Section",
+      "event_start_date": "20261006",
+      "event_end_date": "20261015",
+      "venue_name": "Busan Cinema Center",
+      "event_lat": "35.1716",
+      "event_long": "129.1266",
+      "event_type": ["festival:Festival"],
+      "event_id": "FST-002",
+      "event_tags": ["hanbook:Hanbook", "lacquerware:Lacquerware"]
+    }
+  },
+  {
+    "title": "Jeonju Hanji Culture Festival",
+    "status": "publish",
+    "acf": {
+      "event_title": "Jeonju Hanji Culture Festival",
+      "event_start_date": "20260912",
+      "event_end_date": "20260914",
+      "venue_name": "Jeonju Hanok Village",
+      "event_lat": "35.8156",
+      "event_long": "127.1526",
+      "event_type": ["festival:Festival", "exhibition:Exhibition"],
+      "event_id": "FST-003",
+      "event_tags": ["minhwa:Minhwa", "embroidery:Embroidery"]
+    }
+  },
+  {
+    "title": "New Asian Art Exhibition",
+    "status": "publish",
+    "acf": {
+      "event_title": "New Asian Art Exhibition",
+      "event_start_date": "20260615",
+      "event_end_date": "20260620",
+      "venue_name": "Yangon National Museum",
+      "event_lat": "16.7842",
+      "event_long": "96.1529",
+      "event_type": ["exhibition:Exhibition"],
+      "event_id": "EXH-001",
+      "event_tags": ["minhwa:Minhwa", "lacquerware:Lacquerware"]
+    }
+  },
+  {
+    "title": "Modern Korean Sculpture Showcase",
+    "status": "publish",
+    "acf": {
+      "event_title": "Modern Korean Sculpture Showcase",
+      "event_start_date": "20260801",
+      "event_end_date": "20260831",
+      "venue_name": "National Museum of Modern and Contemporary Art, Seoul",
+      "event_lat": "37.5786",
+      "event_long": "126.9770",
+      "event_type": ["exhibition:Exhibition"],
+      "event_id": "EXH-002",
+      "event_tags": ["oil-painting:Oil Painting", "embroidery:Embroidery"]
+    }
+  },
+  {
+    "title": "Gwangju Biennale 2026",
+    "status": "publish",
+    "acf": {
+      "event_title": "Gwangju Biennale 2026",
+      "event_start_date": "20260401",
+      "event_end_date": "20260510",
+      "venue_name": "Gwangju Biennale Exhibition Hall",
+      "event_lat": "35.1546",
+      "event_long": "126.8356",
+      "event_type": ["exhibition:Exhibition"],
+      "event_id": "EXH-003",
+      "event_tags": ["minhwa:Minhwa", "hanbook:Hanbook", "lacquerware:Lacquerware"]
+    }
+  },
+  {
+    "title": "Asian Calligraphy Open Call 2026",
+    "status": "publish",
+    "acf": {
+      "event_title": "Asian Calligraphy Open Call 2026",
+      "event_start_date": "20260501",
+      "event_end_date": "20260530",
+      "venue_name": "Online",
+      "event_lat": "0",
+      "event_long": "0",
+      "event_type": ["open calls:Open Calls"],
+      "event_id": "OPN-001",
+      "event_tags": ["minhwa:Minhwa", "oil-painting:Oil Painting"]
+    }
+  },
+  {
+    "title": "Emerging Korean Artists Residency",
+    "status": "publish",
+    "acf": {
+      "event_title": "Emerging Korean Artists Residency",
+      "event_start_date": "20260715",
+      "event_end_date": "20260815",
+      "venue_name": "Incheon Art Platform",
+      "event_lat": "37.4559",
+      "event_long": "126.7052",
+      "event_type": ["open calls:Open Calls"],
+      "event_id": "OPN-002",
+      "event_tags": ["embroidery:Embroidery", "lacquerware:Lacquerware"]
+    }
+  },
+  {
+    "title": "Digital Art & Hanbok Fusion Contest",
+    "status": "publish",
+    "acf": {
+      "event_title": "Digital Art & Hanbok Fusion Contest",
+      "event_start_date": "20260820",
+      "event_end_date": "20260920",
+      "venue_name": "Online",
+      "event_lat": "0",
+      "event_long": "0",
+      "event_type": ["open calls:Open Calls"],
+      "event_id": "OPN-003",
+      "event_tags": ["hanbook:Hanbook"]
+    }
+  },
+  {
+    "title": "Traditional Lacquerware Workshop & Exhibition",
+    "status": "publish",
+    "acf": {
+      "event_title": "Traditional Lacquerware Workshop & Exhibition",
+      "event_start_date": "20261001",
+      "event_end_date": "20261007",
+      "venue_name": "Tongyeong Lacquerware Museum",
+      "event_lat": "34.8370",
+      "event_long": "128.4260",
+      "event_type": ["exhibition:Exhibition", "open calls:Open Calls"],
+      "event_id": "EXH-004",
+      "event_tags": ["lacquerware:Lacquerware", "minhwa:Minhwa"]
+    }
+  }
+]
