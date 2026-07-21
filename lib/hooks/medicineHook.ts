@@ -3,10 +3,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { getAllMedicines, fetchMedicineById, getMedicineCategoryCount } from "../useAPI/medicineAPI";
 
-export const useGetAllMedicines = ({ sortBy, orderBy,Category }: { sortBy: string; orderBy: string,Category:string }) =>
+export const useGetAllMedicines = ({ sortBy, orderBy, Category }: { sortBy: string; orderBy: string, Category: string }) =>
   useQuery({
-    queryKey: ["getAllMedicines", { sortBy, orderBy,Category }],
-    queryFn: () => getAllMedicines({ sortBy, orderBy,Category }),
+    queryKey: ["getAllMedicines", { sortBy, orderBy, Category }],
+    queryFn: () => getAllMedicines({ sortBy, orderBy, Category }),
   });
 
 export const useGetMedicineById = (id: string | number) =>

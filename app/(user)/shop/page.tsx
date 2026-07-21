@@ -2,6 +2,7 @@
 import {
   useGetAllMedicines,
   useGetMedicineCategoryCount,
+
 } from "@/lib/hooks/medicineHook";
 import Link from "next/link";
 import { Grid2x2, List, ShoppingCart } from "lucide-react";
@@ -13,9 +14,10 @@ import {
 } from "lucide-react";
 import { DynamicDropdown } from "@/app/(user)/components/dropdownmenu";
 import { StockBadge } from "@/app/(user)/components/stock-badge";
-import type { MedicineWithStock } from "@/lib/medicine/stock";
+import { enrichMedicineWithStock, type MedicineWithStock } from "@/lib/medicine/stock";
 import { useMemo, useState } from "react";
-
+import { useQuery } from "@apollo/client/react";
+import { GET_MEDICINE_FOR_SHOP_PAGE } from "@/lib/graphql/queries/medicine";
 const SORT_CONFIGS = {
   relevance: { label: "Relevance", orderBy: "id", sortBy: "asc" },
   alphabetical: { label: "Alphabetical", orderBy: "brandName", sortBy: "asc" },
@@ -28,14 +30,16 @@ const Shop = () => {
   const [activeSortKey, setActiveSortKey] =
     useState<keyof typeof SORT_CONFIGS>("relevance");
   const currentSort = SORT_CONFIGS[activeSortKey];
-
+  const { loading, error, data } = useQuery(GET_MEDICINE_FOR_SHOP_PAGE);
+  const medicine_new: MedicineWithStock[] = data?.medicines?.map(enrichMedicineWithStock) || [];
+  // console.log(medicine_new);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const { data: medicines } = useGetAllMedicines({
     sortBy: currentSort.sortBy,
     orderBy: currentSort.orderBy,
     Category: activeCategory || "",
   });
-
+  // console.log(medicines);
   const totalProductsCount = useMemo(() => {
     return (
       categoryCount?.reduce((sum: number, item: any) => sum + item.count, 0) ||
@@ -91,19 +95,17 @@ const Shop = () => {
                 <li>
                   <button
                     onClick={() => setActiveCategory(null)} // Reset category filter to view everything
-                    className={`w-full flex items-center justify-between px-md py-3.5 font-body-md transition-all ${
-                      activeCategory === null
-                        ? "bg-primary-brand text-white font-semibold"
-                        : "text-on-surface-variant hover:bg-surface-container-low hover:text-primary"
-                    }`}
+                    className={`w-full flex items-center justify-between px-md py-3.5 font-body-md transition-all ${activeCategory === null
+                      ? "bg-primary-brand text-white font-semibold"
+                      : "text-on-surface-variant hover:bg-surface-container-low hover:text-primary"
+                      }`}
                   >
                     <span>All Products</span>
                     <span
-                      className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-                        activeCategory === null
-                          ? "bg-white/20 text-white"
-                          : "bg-surface-container-high text-outline"
-                      }`}
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${activeCategory === null
+                        ? "bg-white/20 text-white"
+                        : "bg-surface-container-high text-outline"
+                        }`}
                     >
                       {totalProductsCount}
                     </span>
@@ -117,19 +119,17 @@ const Shop = () => {
                     <li key={category.name}>
                       <button
                         onClick={() => setActiveCategory(category.name)} // Set the active category payload string
-                        className={`w-full flex items-center justify-between px-md py-3.5 font-body-md transition-all ${
-                          isSelected
-                            ? "bg-primary/10 text-primary font-bold" // Active item state styling
-                            : "text-on-surface-variant hover:bg-surface-container-low hover:text-primary"
-                        }`}
+                        className={`w-full flex items-center justify-between px-md py-3.5 font-body-md transition-all ${isSelected
+                          ? "bg-primary/10 text-primary font-bold" // Active item state styling
+                          : "text-on-surface-variant hover:bg-surface-container-low hover:text-primary"
+                          }`}
                       >
                         <span className="text-xs">{category.name}</span>
                         <span
-                          className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                            isSelected
-                              ? "bg-primary-brand text-surface"
-                              : "bg-surface-container-high text-outline"
-                          }`}
+                          className={`text-xs font-bold px-2 py-0.5 rounded-full ${isSelected
+                            ? "bg-primary-brand text-surface"
+                            : "bg-surface-container-high text-outline"
+                            }`}
                         >
                           {category.count}
                         </span>
@@ -252,7 +252,7 @@ const Shop = () => {
                 </div>
                 <div className="flex-1 flex flex-col">
                   <div className="mb-3">
-                    <span className="font-label-md text-[11px] text-primary/60 uppercase tracking-widest font-bold">
+                    <span className="font-label-md text-[11px] text-primary/60 uppercase tracking-widest font-bold line-clamp-1">
                       {medicine?.category}
                     </span>
                     <Link
@@ -265,8 +265,8 @@ const Shop = () => {
                       {medicine?.packingSize}
                     </p>
                     <p className="font-body-sm text-on-surface-variant mt-1">
-                      {medicine.quantity > 0
-                        ? `${medicine.quantity} in stock`
+                      {medicine?.quantity > 0
+                        ? `${medicine?.quantity} in stock`
                         : "Unavailable"}
                     </p>
                   </div>
@@ -277,11 +277,10 @@ const Shop = () => {
                     <div className="flex justify-between items-center mt-4">
                       <Link
                         href={medicine.isAvailable ? `/shop/${medicine.id}` : "#"}
-                        className={`bg-primary-brand text-on-primary h-11 px-4 rounded-xl font-label-md hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95 flex items-center gap-2 ${
-                          !medicine.isAvailable
-                            ? "pointer-events-none opacity-50"
-                            : ""
-                        }`}
+                        className={`bg-primary-brand text-on-primary h-11 px-4 rounded-xl font-label-md hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95 flex items-center gap-2 ${!medicine.isAvailable
+                          ? "pointer-events-none opacity-50"
+                          : ""
+                          }`}
                       >
                         <span>
                           {medicine.isAvailable ? "Buy Now" : "Out of Stock"}
@@ -289,11 +288,10 @@ const Shop = () => {
                       </Link>
                       <Link
                         href={medicine.isAvailable ? `/shop/${medicine.id}` : "#"}
-                        className={`bg-slate-700 text-white h-11 w-11 rounded-xl flex items-center justify-center hover:bg-slate-600 transition-all active:scale-95 ${
-                          !medicine.isAvailable
-                            ? "pointer-events-none opacity-50"
-                            : ""
-                        }`}
+                        className={`bg-slate-700 text-white h-11 w-11 rounded-xl flex items-center justify-center hover:bg-slate-600 transition-all active:scale-95 ${!medicine.isAvailable
+                          ? "pointer-events-none opacity-50"
+                          : ""
+                          }`}
                         aria-label="View product"
                       >
                         <ShoppingCart className="w-4 h-4" />

@@ -31,7 +31,6 @@ export async function GET(request: NextRequest) {
         [order]: sort,
       },
     });
-
     return NextResponse.json(products.map(enrichMedicineWithStock));
   } catch (error) {
     console.error("Database Query Error:", error);

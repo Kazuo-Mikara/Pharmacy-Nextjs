@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { DynamicDropdown } from "./dropdownmenu";
 import { getCartItemCount, useCartStore } from "@/lib/cart/store";
+import { Button } from "@/components/ui/button";
 
 const Header = () => {
   const cartCount = useCartStore((s) => getCartItemCount(s.items));
@@ -137,10 +138,16 @@ const Header = () => {
             )}
           </Link>
           <div>
-            <DynamicDropdown
-              triggerLabel={data?.user.name.charAt(0)}
-              items={accountMenuConfig}
-            />
+            {
+              data?.user ? (
+                <DynamicDropdown
+                  triggerLabel={data?.user.name.charAt(0)}
+                  items={accountMenuConfig}
+                />
+              ) : (
+                <Button onClick={() => { window.location.href = "/login" }} variant="outline">Login</Button>
+              )
+            }
           </div>
           <button className="md:hidden p-2">
             <span className="material-symbols-outlined">menu</span>

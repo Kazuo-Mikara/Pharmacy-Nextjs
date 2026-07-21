@@ -1,12 +1,13 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import QueryClientProviderWrapper from "@/providers/queryClientProvider";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
-
+import { ApolloProviderWrapper } from "@/providers/apolloProvider"
 // Primary Body and System Tracking Font
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,17 +39,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <QueryClientProviderWrapper>
-      <html
-        lang="en"
-        className={cn("h-full", "scroll-smooth", geistSans.variable, geistMono.variable, manrope.variable, "font-sans", inter.variable)}
-      >
-        <body className="h-full bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
-          <div className="flex flex-col min-h-screen relative">
-            <div className="grow w-full">{children}</div>
-          </div>
-        </body>
-      </html>
-    </QueryClientProviderWrapper>
+    <ApolloProviderWrapper>
+      <QueryClientProviderWrapper>
+        <html
+          lang="en"
+          className={cn("h-full", "scroll-smooth", geistSans.variable, geistMono.variable, manrope.variable, "font-sans", inter.variable)}
+        >
+          <body className="h-full bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+            <div className="flex flex-col min-h-screen relative">
+              <div className="grow w-full">{children}</div>
+            </div>
+          </body>
+        </html>
+      </QueryClientProviderWrapper>
+    </ApolloProviderWrapper>
   );
 }
