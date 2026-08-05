@@ -96,7 +96,7 @@ const Header = () => {
             </Link>
             <Link
               className={`font-label-md text-label-md ${activePath("/prescription")}  hover:text-primary transition-colors`}
-              href="#"
+              href="/prescription"
             >
               Prescriptions
             </Link>
@@ -108,7 +108,7 @@ const Header = () => {
             </Link>
             <Link
               className={`font-label-md text-label-md ${activePath("/services")}  hover:text-primary transition-colors`}
-              href="#"
+              href="/services"
             >
               Services
             </Link>

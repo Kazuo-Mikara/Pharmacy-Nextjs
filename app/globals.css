@@ -1,34 +1,51 @@
 @import "tailwindcss";
+
 @import "tw-animate-css";
+
 @import "shadcn/tailwind.css";
+
+
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
   /* ==========================================================================
-     TAILWIND V4 BRAND & SYSTEM THEME COUPLING
+     SHADCN & SYSTEM THEME MAPPING
      ========================================================================== */
-  /* Explicit mapping allows you to keep using custom styles and shadcn tokens together */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Your Brand Material Palette (Mapped uniquely so they don't fight shadcn buttons) */
+  /* Brand Material Palette */
   --color-surface-dim: #cbdbf5;
   --color-on-tertiary-container: #ffa71e;
   --color-primary-fixed: #d2e4ff;
   --color-on-secondary-fixed: #002113;
-  --color-primary-brand: #00355f; /* Avoid overloading default names */
+  --color-primary-brand: #00355f;
   --color-tertiary: #4b2d00;
   --color-inverse-surface: #213145;
   --color-surface: #f8f9ff;
@@ -71,7 +88,7 @@
   --color-on-primary-fixed: #001c37;
   --color-on-primary-container: #8ebdf9;
 
-  /* Charts & Sidebars Map configuration Hooks */
+  /* Sidebar Tokens */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -81,22 +98,16 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* ==========================================================================
-     BORDER RADIUS TOKENS
-     ========================================================================== */
-  --radius-DEFAULT: 0.125rem;
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  /* Radius Tokens */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-xl: calc(var(--radius) + 4px);
 
-  /* ==========================================================================
-     CUSTOM LAYOUT SPACING TOKENS
-     ========================================================================== */
+  /* Layout Spacing Tokens */
   --spacing-margin-desktop: 48px;
   --spacing-xl: 32px;
-  --spacing-container-max: 1280px;
+  --spacing-container-max: 1400px;
   --spacing-2xl: 48px;
   --spacing-gutter: 24px;
   --spacing-lg: 24px;
@@ -107,9 +118,7 @@
   --spacing-base: 4px;
   --spacing-sm: 8px;
 
-  /* ==========================================================================
-     FONT FAMILIES ARCHITECTURE
-     ========================================================================== */
+  /* Fonts */
   --font-headline-lg: "Manrope", sans-serif;
   --font-body-sm: "Inter", sans-serif;
   --font-headline-md: "Manrope", sans-serif;
@@ -118,26 +127,12 @@
   --font-body-md: "Inter", sans-serif;
   --font-body-lg: "Inter", sans-serif;
   --font-price-lg: "Manrope", sans-serif;
-
-  /* ==========================================================================
-     TYPOGRAPHY SCALE CONFIGURATION
-     ========================================================================== */
-  --text-headline-lg-mobile: 24px / 32px;
-  --text-headline-lg: 32px / 40px;
-  --text-body-sm: 14px / 20px;
-  --text-headline-md: 24px / 32px;
-  --text-display-lg: 48px / 56px;
-  --text-label-md: 14px / 20px;
-  --text-body-md: 16px / 24px;
-  --text-body-lg: 18px / 28px;
-  --text-price-lg: 24px / 24px;
 }
 
 /* ==========================================================================
-   VARIABLES ENGINE MATRIX COUPLING
+   CSS VARIABLES MATRIX
    ========================================================================== */
 :root {
-  /* Dynamic alignment with your brand theme palette colors values */
   --background: #f8f9ff;
   --foreground: #0b1c30;
   --card: #ffffff;
@@ -145,17 +140,16 @@
   --popover: #ffffff;
   --popover-foreground: #0b1c30;
 
-  /* Mapped directly to your deep blue brand main look (#00355f) */
-  --primary: oklch(0.24 0.11 251.32);
+  --primary: #00355f;
   --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.95 0.01 250);
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
   --muted-foreground: #42474f;
   --accent: #e5eeff;
   --accent-foreground: #00355f;
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: #ef4444;
   --destructive-foreground: #ffffff;
 
   --border: #c2c7d1;
@@ -191,7 +185,7 @@
   --muted-foreground: #c2c7d1;
   --accent: #0f4c81;
   --accent-foreground: #ffffff;
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: #7f1d1d;
   --destructive-foreground: #ffffff;
 
   --border: rgba(255, 255, 255, 0.15);
@@ -213,36 +207,57 @@
    ========================================================================== */
 @layer base {
   * {
-    @apply border-border/80;
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
 /* Fallback Font Icon Embeddings */
+
 @font-face {
+
   font-family: "Material Symbols Outlined";
+
   font-style: normal;
+
   font-weight: 100 700;
-  src: url(https://fonts.gstatic.com/s/materialsymbolsoutlined/v339/kJEPBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzBwG-RpA6RzaxHMPdY40KH8nGzv3fzfVJO1Q.woff2)
-    format("woff2");
+
+  src: url(https://fonts.gstatic.com/s/materialsymbolsoutlined/v339/kJEPBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzBwG-RpA6RzaxHMPdY40KH8nGzv3fzfVJO1Q.woff2) format("woff2");
+
 }
 
+
+
 .material-symbols-outlined {
+
   font-family: "Material Symbols Outlined";
+
   font-weight: normal;
+
   font-style: normal;
+
   font-size: 24px;
+
   line-height: 1;
+
   display: inline-block;
+
   white-space: nowrap;
+
 }
 
 /* Custom Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: #f1f1f1;
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--color-primary-fixed-dim);
   border-radius: 3px;
